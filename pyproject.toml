@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nanosandbox"
+version = "0.1.0"
+description = "Lightweight AI agent sandbox using bubblewrap/Linux namespaces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+server = ["starlette>=0.27", "uvicorn>=0.23", "httptools"]
+mcp = ["mcp>=1.0"]
+cli = ["click>=8.0"]
+all = ["nanosandbox[server,mcp,cli]"]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21", "httpx>=0.24"]
+
+[project.scripts]
+nanosandbox = "nanosandbox._cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
